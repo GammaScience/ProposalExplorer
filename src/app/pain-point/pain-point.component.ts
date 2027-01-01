@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { PainPoint } from '../painpoint.model';
 import { Solution } from '../solution.model';
 
@@ -6,6 +6,7 @@ import { Solution } from '../solution.model';
     selector: 'app-pain-point',
     templateUrl: './pain-point.component.html',
     styleUrls: ['./pain-point.component.less'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PainPointComponent implements OnInit {

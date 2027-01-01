@@ -1,6 +1,4 @@
-// This file is required by karma.conf.js and loads recursively all the .spec and framework files
-
-import 'jest-preset-angular/setup-jest';
+// Global setup for the Vitest unit tests (see angular.json test.setupFiles).
 
 Object.defineProperty(window, 'CSS', {value: null});
 Object.defineProperty(window, 'getComputedStyle', {

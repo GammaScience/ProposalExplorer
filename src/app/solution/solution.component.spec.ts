@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -7,7 +7,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import {  NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MarkdownModule } from 'ngx-markdown';
 
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 import { SolutionComponent } from './solution.component';
 import { Solution } from '../solution.model';
@@ -24,8 +24,8 @@ describe('SolutionComponent', () => {
   let component: SolutionComponent;
   let fixture: ComponentFixture<SolutionComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
     declarations: [SolutionComponent],
     imports: [NoopAnimationsModule,
         MatButtonToggleModule,
@@ -34,10 +34,10 @@ describe('SolutionComponent', () => {
         MatDividerModule,
         MatExpansionModule,
         MarkdownModule.forRoot()],
-    providers: [provideHttpClient(withInterceptorsFromDi())]
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi())]
 })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(SolutionComponent);

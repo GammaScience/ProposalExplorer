@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ProposalService } from './proposal.service';
 import { ProposalExportService } from './services/proposal-export.service';
 import { ProposalLoaderService } from './services/proposal-loader.service';
@@ -8,6 +8,7 @@ import { environment } from '../environments/environment';
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.less'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent {

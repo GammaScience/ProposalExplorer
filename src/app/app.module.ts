@@ -15,7 +15,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import {MatIconModule} from '@angular/material/icon';
 import { MarkdownModule } from 'ngx-markdown';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { ProposalLoaderService } from './services/proposal-loader.service';
 import { ProposalExportService } from './services/proposal-export.service';
 
@@ -39,7 +39,7 @@ import { ProposalExportService } from './services/proposal-export.service';
         MatIconModule], providers: [
         ProposalLoaderService,
         ProposalExportService,
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
     ] })
 
 export class AppModule { }

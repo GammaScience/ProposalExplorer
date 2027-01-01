@@ -1,15 +1,15 @@
-import { ComponentFixture, TestBed, fakeAsync, tick, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import {  NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatExpansionModule } from '@angular/material/expansion';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { AppComponent } from './app.component';
 import { ProposalService } from './proposal.service';
 import { PainPoint } from './painpoint.model';
-import { Component, OnInit, Input, Directive } from '@angular/core';
+import { Component, OnInit, Input, Directive, ChangeDetectionStrategy } from '@angular/core';
 import { Solution } from './solution.model';
 import { MarkdownModule } from 'ngx-markdown';
 import { ProposalExportService } from './services/proposal-export.service';
@@ -103,6 +103,7 @@ painPoints:
     selector: 'app-pain-point',
     template: templateHtml,
     styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MockPainPointComponent extends MockComponentDirective<PainPoint> { }
@@ -110,6 +111,7 @@ export class MockPainPointComponent extends MockComponentDirective<PainPoint> { 
     selector: 'app-solution',
     template: templateHtml,
     styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MockSolutionComponent extends MockComponentDirective<Solution> { }
@@ -123,13 +125,13 @@ describe('AppComponent', () => {
   let component: AppComponent;
   let fixture: ComponentFixture<AppComponent>;
   let proposalLoader: ProposalService;
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     const p = new ProposalService();
     const ex = new ProposalExportService();
     p.title = title;
     p.painPoints = pps;
     p.solutions = solutions;
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
     declarations: [
         MockPainPointComponent,
         MockSolutionComponent,
@@ -145,10 +147,10 @@ describe('AppComponent', () => {
     providers: [
         { provide: ProposalService, useValue: p },
         { provide: ProposalExportService, useValue: ex },
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
     ]
 }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(AppComponent);

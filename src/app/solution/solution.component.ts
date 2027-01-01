@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ElementRef  } from '@angular/core';
+import { Component, OnInit, Input, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { Solution } from '../solution.model';
 import { timer } from 'rxjs';
 import { tap, switchMap, filter } from 'rxjs/operators';
@@ -9,6 +9,7 @@ const timerdelay = 1000;
     selector: 'app-solution',
     templateUrl: './solution.component.html',
     styleUrls: ['./solution.component.less'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SolutionComponent implements OnInit {

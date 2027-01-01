@@ -1,6 +1,6 @@
 import { ProposalService } from '../app/proposal.service';
 import { PainPoint } from '../app/painpoint.model';
-import { Solution } from 'src/app/solution.model';
+import { Solution } from '../app/solution.model';
 import pkg from '../../package.json';
 // This file can be replaced during build by using the `fileReplacements` array.
 // `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.

@@ -3,20 +3,22 @@
   "compilerOptions": {
     "outDir": "../out-tsc/spec",
     "types": [
-      "jest",
+      "vitest/globals",
       "node"
     ]
   },
   "files": [
-    "test.ts",
-    "polyfills.ts"
+    "test.ts"
   ],
   "include": [
-    "**/*.spec.ts",
+    "app/**/*.ts",
     "**/*.d.ts"
   ],
   "exclude": [
     "../e2e/**/*",
     "../node_modules/@playwright/**/*"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "strictTemplates": false
+  }
 }
