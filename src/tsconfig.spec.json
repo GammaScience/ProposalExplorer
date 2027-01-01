@@ -7,9 +7,6 @@
       "node"
     ]
   },
-  "files": [
-    "test.ts"
-  ],
   "include": [
     "app/**/*.ts",
     "**/*.d.ts"
